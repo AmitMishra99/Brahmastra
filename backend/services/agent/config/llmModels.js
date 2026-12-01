@@ -25,6 +25,8 @@ export const getModel = (agent) => {
       return groq;
     case "coding":
       return gemini;
+    case "imageRag":
+      return gemini;
     default:
       return groq;
   }

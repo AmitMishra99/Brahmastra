@@ -6,12 +6,14 @@ export const agent = async (req, res) => {
   try {
     const { prompt, conversationId, agent } = req.body;
     const userId = req.headers["x-user-id"];
+    const file = req.file;
 
     const result = await graph.invoke({
       prompt,
       conversationId,
       agent,
       userId,
+      file,
     });
 
     const response = result.aiResponse;
